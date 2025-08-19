@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import '../styles/_variables.scss';                                       
+@import '../styles/_keyframe-animations.scss';   
 
 :root {
   --background: #ffffff;
@@ -10,6 +12,60 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+@layer components{
+  .codex-editor{
+    @apply min-h-full bg-amber-50
+  }
+
+  .ce-block{
+    @apply border-2 rounded-lg py-2 border-neutral-500 flex items-center my-4
+  }
+
+  .ce-block__content{
+    @apply w-full max-w-5xl mx-auto px-10
+  }
+
+  /* .ce-toolbar__content{
+    @apply max-w-full mx-0
+  } */
+
+  .ce-paragraph, .ce-header, .cdx-list {
+    @apply break-words whitespace-pre-wrap max-w-full px-2
+  }
+
+  /* .ce-header{
+    @apply break-words whitespace-pre-wrap max-w-full bg-amber-700 px-2
+  }
+
+  .cdx-list{
+    @apply break-words whitespace-pre-wrap max-w-full bg-amber-700 px-2
+  } */
+
+  h1.ce-header {
+    @apply text-4xl leading-tight font-bold my-6;
+  }
+  h2.ce-header {
+    @apply text-3xl leading-snug font-bold my-5;
+  }
+  h3.ce-header {
+    @apply text-2xl leading-normal font-semibold my-4;
+  }
+  h4.ce-header {
+    @apply text-xl leading-relaxed font-semibold my-3;
+  }
+  h5.ce-header {
+    @apply text-lg leading-relaxed font-medium my-2;
+  }
+  h6.ce-header {
+    @apply text-base leading-relaxed font-medium my-2 tracking-wide;
+  }
+
+  /* .ce-toolbar__actions{
+    @apply md:!right-5 !top-0 lg:!left-0 pl-[10px]
+  } */
+
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,3 +80,107 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* .codex-editor{
+  position: relative;
+}
+.ce-toolbar{
+  position: absolute !important ;
+  top: 1rem !important;
+  left: -3rem !important;
+  transform: none !important;
+} */
+.ce-toolbar__content{
+  max-width: 100% !important;
+  margin: 0 0;
+}
+
+.ce-toolbar__actions{
+  left: 0% !important;
+  padding-left: 10px;
+}
+
+/* @media(max-width: 786px) {
+  .ce-toolbar__actions{
+    right: 0% !important;
+    padding-right: 5px;
+  }
+} */
+
+
+
+/* NotionLike */
+
+/* Custom styles for the Notion-style editor */
+/* .ProseMirror {
+  outline: none;
+  line-height: 1.7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.ProseMirror h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.ProseMirror h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ProseMirror h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror blockquote {
+  border-left: 4px solid #e5e7eb;
+  padding-left: 1rem;
+  margin-left: 0;
+  margin-right: 0;
+  font-style: italic;
+  color: #6b7280;
+}
+
+.ProseMirror code {
+  background-color: #f3f4f6;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 0.875em;
+}
+
+.ProseMirror ul, .ProseMirror ol {
+  padding-left: 1.5rem;
+}
+
+.ProseMirror li {
+  margin: 0.25rem 0;
+}
+
+*/
+
+/* Bubble menu and floating menu styles 
+.tippy-box[data-theme~='dark'] {
+  background-color: #1f2937;
+  color: white;
+  border: 1px solid #374151;
+}
+*/

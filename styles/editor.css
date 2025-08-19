@@ -1,0 +1,222 @@
+/* Editor Container */
+.codex-editor {
+  background: #ffffff;
+  padding: 20px;
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Plus Button (Add Block) */
+.ce-toolbar__plus {
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  transition: all 0.2s ease;
+}
+
+.ce-toolbar__plus:hover {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+  transform: scale(1.05);
+}
+
+/* Settings Button (Three Dots) */
+.ce-toolbar__settings-btn {
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  transition: all 0.2s ease;
+}
+
+.ce-toolbar__settings-btn:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+/* Inline Toolbar */
+.ce-inline-toolbar {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+  padding: 4px !important;
+  display: flex !important; /* Ensure it displays properly */
+  opacity: 1 !important; /* Make sure it's visible */
+  visibility: visible !important;
+  z-index: 10000 !important; /* Bring it to front */
+}
+
+.ce-inline-tool {
+  color: #e2e8f0 !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  margin: 2px !important;
+  transition: all 0.2s ease !important;
+  font-weight: 500 !important;
+  display: inline-block !important; /* Ensure buttons are visible */
+  cursor: pointer !important;
+}
+
+.ce-inline-tool:hover {
+  background: #475569 !important;
+  color: white !important;
+}
+
+.ce-inline-tool--active {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+.ce-inline-toolbar__dropdown,
+.ce-conversion-toolbar {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+}
+
+/* Block Content */
+.ce-block__content {
+  background-color: #f8f9fa;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  line-height: 1.6;
+}
+
+.ce-block {
+  padding: 4px 0;
+  transition: all 0.2s ease;
+}
+
+.ce-block:hover {
+  background: rgba(59, 130, 246 , 0.8);
+  border-radius: 8px;
+  margin: 0 -8px;
+  padding: 4px 8px;
+}
+
+/* Popover (Tool Selection) */
+.ce-popover {
+  background: black;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.ce-popover__item {
+  color: #1e293b;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ce-popover__item:hover {
+  background: #f8fafc;
+  color: #3b82f6;
+}
+
+.ce-popover__item:last-child {
+  border-bottom: none;
+}
+
+.ce-popover__item-icon {
+  background: #f1f5f9;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+}
+
+/* Settings Menu */
+.ce-settings {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.ce-settings__button {
+  color: #475569;
+  padding: 12px 16px;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ce-settings__button:hover {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+/* Typography Fixes */
+.ce-block h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1rem 0;
+  color: #1e293b;
+}
+
+.ce-block h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.75rem 0;
+  color: #334155;
+}
+
+.ce-block h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0.5rem 0;
+  color: #475569;
+}
+
+.ce-block p {
+  color: #374151;
+  margin: 0.5rem 0;
+  line-height: 1.7;
+}
+
+/* Focus States */
+.ce-block--selected .ce-block__content {
+  background: rgba(59, 130, 246, 0.05);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+/* Loading State */
+.codex-editor--loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Dark Theme Variant */
+.codex-editor--dark {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.codex-editor--dark .ce-block h1 { color: #f1f5f9; }
+.codex-editor--dark .ce-block h2 { color: #e2e8f0; }
+.codex-editor--dark .ce-block h3 { color: #cbd5e1; }
+.codex-editor--dark .ce-block p { color: #94a3b8; }
+
+.codex-editor--dark .ce-toolbar__plus,
+.codex-editor--dark .ce-toolbar__settings-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #94a3b8;
+}
+
+.codex-editor--dark .ce-toolbar__plus:hover {
+  background: #3b82f6;
+  color: white;
+}
